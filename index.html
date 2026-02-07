@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyrius B - Sonic Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Mono:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-overlay"></div>
+    <div class="vinyl-static"></div>
+    
+    <!-- Global Audio Player -->
+    <div class="global-player" id="globalPlayer">
+        <div class="player-visualizer">
+            <canvas id="visualizer"></canvas>
+        </div>
+        <div class="player-controls">
+            <button class="play-pause-btn" id="playPauseBtn">▶</button>
+            <div class="track-info">
+                <span class="track-name" id="trackName">No track selected</span>
+                <span class="track-time" id="trackTime">0:00 / 0:00</span>
+            </div>
+            <div class="player-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <button class="vinyl-toggle" id="vinylToggle">💿</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="one-page-scroll">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-image">
+                    <img src="assets/images/cyrius-hero.jpg" alt="Cyrius B" onerror="this.style.display='none'">
+                    <div class="image-placeholder">Cyrius B</div>
+                </div>
+                <div class="hero-text">
+                    <h1 class="main-title">Cyrius B</h1>
+                    <h2 class="subtitle">Sonic Architect</h2>
+                    <p class="tagline">From the Needle to the Nebula</p>
+                    <div class="hero-description">
+                        <p>Inspired by GrandMixer D.ST, evolving from Djay to multi-genre engineer. Crafting soundscapes that bridge the gap between turntablism tradition and sonic innovation.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">↓</div>
+        </section>
+
+        <!-- The Sound Section -->
+        <section class="sound-section" id="sound">
+            <div class="section-header">
+                <h2 class="section-title">The Sound</h2>
+                <div class="circuit-accent"></div>
+            </div>
+            
+            <div class="genre-grid">
+                <div class="genre-card pulse" data-genre="pulse">
+                    <div class="card-header">
+                        <h3>The Pulse</h3>
+                        <div class="genre-icon">🎵</div>
+                    </div>
+                    <p>House & HipHop</p>
+                    <div class="track-list" id="pulseTracks">
+                        <div class="track-item" data-track="exodus-revisited">Exodus Revisited</div>
+                        <div class="track-item" data-track="urban-landscape">Urban Landscape</div>
+                    </div>
+                </div>
+
+                <div class="genre-card drift" data-genre="drift">
+                    <div class="card-header">
+                        <h3>The Drift</h3>
+                        <div class="genre-icon">🌊</div>
+                    </div>
+                    <p>Ambient</p>
+                    <div class="track-list" id="driftTracks">
+                        <div class="track-item" data-track="nebula-drift">Nebula Drift</div>
+                        <div class="track-item" data-track="static-dreams">Static Dreams</div>
+                    </div>
+                </div>
+
+                <div class="genre-card cut" data-genre="cut">
+                    <div class="card-header">
+                        <h3>The Cut</h3>
+                        <div class="genre-icon">🎧</div>
+                    </div>
+                    <p>Turntablism & TripHop</p>
+                    <div class="track-list" id="cutTracks">
+                        <div class="track-item" data-track="needle-drops">Needle Drops</div>
+                        <div class="track-item" data-track="vinyl-ritual">Vinyl Ritual</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Audio Gallery Section -->
+        <section class="audio-gallery" id="gallery">
+            <div class="section-header">
+                <h2 class="section-title">Audio Gallery</h2>
+                <div class="circuit-accent"></div>
+            </div>
+            
+            <div class="album-grid">
+                <div class="album-card" data-album="exodus-revisited">
+                    <div class="album-cover">
+                        <img src="assets/images/exodus-cover.jpg" alt="Exodus Revisited" onerror="this.style.display='none'">
+                        <div class="cover-placeholder">ER</div>
+                    </div>
+                    <div class="album-info">
+                        <h3>Exodus Revisited</h3>
+                        <p>House & HipHop Fusion</p>
+                        <button class="play-album-btn" data-album="exodus-revisited">▶ Play</button>
+                    </div>
+                </div>
+
+                <div class="album-card" data-album="nebula-drift">
+                    <div class="album-cover">
+                        <img src="assets/images/nebula-cover.jpg" alt="Nebula Drift" onerror="this.style.display='none'">
+                        <div class="cover-placeholder">ND</div>
+                    </div>
+                    <div class="album-info">
+                        <h3>Nebula Drift</h3>
+                        <p>Ambient Soundscapes</p>
+                        <button class="play-album-btn" data-album="nebula-drift">▶ Play</button>
+                    </div>
+                </div>
+
+                <div class="album-card" data-album="vinyl-ritual">
+                    <div class="album-cover">
+                        <img src="assets/images/vinyl-cover.jpg" alt="Vinyl Ritual" onerror="this.style.display='none'">
+                        <div class="cover-placeholder">VR</div>
+                    </div>
+                    <div class="album-info">
+                        <h3>Vinyl Ritual</h3>
+                        <p>Turntablism & TripHop</p>
+                        <button class="play-album-btn" data-album="vinyl-ritual">▶ Play</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="signature">
+                <span class="logo-text">Cyrius B</span>
+            </div>
+            <div class="social-links">
+                <a href="https://instagram.com/cyriusb" target="_blank" rel="noopener">@cyriusb</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="scripts/audio-player.js"></script>
+    <script src="scripts/visualizer.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
